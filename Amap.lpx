@@ -1,4 +1,4 @@
-#!name = 高德地图
+#!name = 高德地图（修复版）
 #!desc = 过滤高德地图广告
 #!openUrl = https://apps.apple.com/app/id461703208
 #!author = RuCu6[https://github.com/RuCu6], kokoryh[https://github.com/kokoryh], kelv1n1n[https://github.com/kelv1n1n], 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
@@ -8,7 +8,7 @@
 #!loon_version = 3.3.7(921)
 #!homepage = https://github.com/sooyaaabo/LoonLab
 #!icon = https://raw.githubusercontent.com/kangjifanGithub/iOS_proxy/main/Loon/sooyaabo/icon/App-Icon/Amap.png
-#!date = 2026-12-19
+#!date = 2026-12-19 15:52
 
 # 2025-12-05 04:20:51
 # https://kelee.one/Tool/Loon/Lpx/Amap_remove_ads.lpx 
