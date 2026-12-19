@@ -1,0 +1,16 @@
+#!name=拼多多打卡（自动获取 CK）
+#!desc=每日 09:00、10:00、11:00 各自动打卡一次，自动获取与刷新 CK。首次使用请打开拼多多 → 百亿补贴会员页（打卡页）一次，看到“CK 获取成功”通知后即可。由 Quantumult X 版转换，脚本经 Loon 适配层加载原作者脚本。
+#!author=TG@ZenMoFiShi
+#!homepage=https://github.com/ZenmoFeiShi/Qx
+#!tag=拼多多,签到,打卡
+
+[Script]
+http-request ^https:\/\/m\.pinduoduo\.net\/ script-path=https://raw.githubusercontent.com/KevinHongGor/Loon-plugins/main/pdddk-loon.js,timeout=10,tag=拼多多打卡获取CK
+http-request ^https:\/\/api\.pinduoduo\.com\/api\/ script-path=https://raw.githubusercontent.com/KevinHongGor/Loon-plugins/main/pdddk-loon.js,timeout=10,tag=拼多多打卡获取CK
+http-request ^https:\/\/mobile\.yangkeduo\.com\/ script-path=https://raw.githubusercontent.com/KevinHongGor/Loon-plugins/main/pdddk-loon.js,timeout=10,tag=拼多多打卡获取CK
+cron "0 9 * * *" script-path=https://raw.githubusercontent.com/KevinHongGor/Loon-plugins/main/pdddk-loon.js,timeout=60,tag=拼多多打卡9点
+cron "0 10 * * *" script-path=https://raw.githubusercontent.com/KevinHongGor/Loon-plugins/main/pdddk-loon.js,timeout=60,tag=拼多多打卡10点
+cron "0 11 * * *" script-path=https://raw.githubusercontent.com/KevinHongGor/Loon-plugins/main/pdddk-loon.js,timeout=60,tag=拼多多打卡11点
+
+[MitM]
+hostname = m.pinduoduo.net, api.pinduoduo.com, mobile.yangkeduo.com
