@@ -13,5 +13,6 @@
 | 铁路12306 | 过滤铁路12306广告 | https://raw.githubusercontent.com/KevinHongGor/Loon-plugins/main/Railway12306.lpx |
 | 京东 | 过滤京东广告、历史比价 | https://raw.githubusercontent.com/KevinHongGor/Loon-plugins/main/Jingdong.lpx |
 | X 网页版去广告 | 移除网页版 X 广告 | https://raw.githubusercontent.com/KevinHongGor/Loon-plugins/main/XWebAds.lpx |
+| 网易云音乐 | 全面净化、自定义界面 | https://raw.githubusercontent.com/KevinHongGor/Loon-plugins/main/NeteaseMusic.lpx |
 
 `pdddk-loon.js` 是拼多多打卡的 Loon 适配脚本，由 `pdddk.plugin` 引用，请勿删除。
