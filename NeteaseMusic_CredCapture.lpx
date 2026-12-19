@@ -1,0 +1,14 @@
+#!name = 网易云请求凭证抓取
+#!desc = 抓取 music.163.com 请求中的 Cookie、MConfigInfo 与 UserAgent，并写入持久化存储与通知提醒。
+#!tag = 工具, 抓包辅助
+#!loon_version = 3.3.7(921)
+#!date = 2026-12-19
+
+[Argument]
+RequiresBody = switch, false, true, tag = 读取请求体, desc = 是否读取明文请求体查找 MConfigInfo（若请求体为加密二进制建议保持关闭）
+
+[Script]
+http-request ^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/ script-path =https://github.com/KevinHongGor/Loon-plugins/capture_163_creds.js, requires-body = {RequiresBody}, timeout = 10, tag = 抓取网易云凭证
+
+[MitM]
+hostname = interface*.music.163.com, ipv4.music.163.com
