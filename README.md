@@ -15,6 +15,7 @@
 | 京东 | 过滤京东广告、历史比价 | [一键导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2FKevinHongGor%2FLoon-plugins%2Fmain%2FJingdong.lpx) | https://raw.githubusercontent.com/KevinHongGor/Loon-plugins/main/Jingdong.lpx |
 | X 网页版去广告 | 移除网页版 X 广告 | [一键导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2FKevinHongGor%2FLoon-plugins%2Fmain%2FXWebAds.lpx) | https://raw.githubusercontent.com/KevinHongGor/Loon-plugins/main/XWebAds.lpx |
 | 网易云音乐 | 全面净化、自定义界面 | [一键导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2FKevinHongGor%2FLoon-plugins%2Fmain%2FNeteaseMusic.lpx) | https://raw.githubusercontent.com/KevinHongGor/Loon-plugins/main/NeteaseMusic.lpx |
+| Redirect | 仿冒软件官网跳转官方站、网站重定向 | [一键导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2FKevinHongGor%2FLoon-plugins%2Fmain%2FRedirect.lpx) | https://raw.githubusercontent.com/KevinHongGor/Loon-plugins/main/Redirect.lpx |
 
 `pdddk-loon.js` 是拼多多打卡的 Loon 适配脚本，由 `pdddk.plugin` 引用，请勿删除。
 `JD_remove_ads.js` 是京东去广告脚本，由 `Jingdong.lpx` 引用，请勿删除。
