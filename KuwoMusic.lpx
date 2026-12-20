@@ -5,8 +5,8 @@
 #!tag = 去广告, 解锁会员
 #!loon_version = 3.3.7(921)
 #!homepage = https://github.com/sooyaaabo/LoonLab
-#!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/29/8a/f3/298af334-baba-9c28-96e6-4c4ba5ed3e5e/AppIcon-1x_U007emarketing-0-7-0-0-sRGB-85-220-0.png/512x512bb.jpg
-#!date = 2026-12-19
+#!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/29/8a/f3/298af334-baba-9c28-96e6-4c4ba5ed3e5e/AppIcon-1x_U007emarketing-0-7-0-0-sRGB-85-220-0.png/512x512bb.png
+#!date=2026-12-21 01:00
 
 # 原插件来源：https://loon.103516.xyz/Plugin/KuwoMusic.lpx（仓库已关站）
 # 整理依据镜像：https://raw.githubusercontent.com/kangjifanGithub/iOS_proxy/refs/heads/main/Loon/sooyaabo/Plugin/KuwoMusic.lpx
