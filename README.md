@@ -21,6 +21,7 @@
 | 迅雷 | 过滤迅雷广告、解锁部分会员 | [一键导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2FKevinHongGor%2FLoon-plugins%2Fmain%2FThunderCloudDisk.lpx) | https://raw.githubusercontent.com/KevinHongGor/Loon-plugins/main/ThunderCloudDisk.lpx |
 | 百度网盘 | 过滤百度网盘广告、解锁部分 SVIP | [一键导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2FKevinHongGor%2FLoon-plugins%2Fmain%2FBaiduNetDisk.lpx) | https://raw.githubusercontent.com/KevinHongGor/Loon-plugins/main/BaiduNetDisk.lpx |
 | 流媒体解锁测试 | streaming.test 检测各流媒体解锁情况 | [一键导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2FKevinHongGor%2FLoon-plugins%2Fmain%2FStreamingMedia.lpx) | https://raw.githubusercontent.com/KevinHongGor/Loon-plugins/main/StreamingMedia.lpx |
+| Skip Proxy | 跳过部分应用的代理检测（银行等 App 直连） | [一键导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2FKevinHongGor%2FLoon-plugins%2Fmain%2FSkipProxy.lpx) | https://raw.githubusercontent.com/KevinHongGor/Loon-plugins/main/SkipProxy.lpx |
 
 `pdddk-loon.js` 是拼多多打卡的 Loon 适配脚本，由 `pdddk.plugin` 引用，请勿删除。
 `JD_remove_ads.js` 是京东去广告脚本，由 `Jingdong.lpx` 引用，请勿删除。
