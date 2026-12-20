@@ -2,6 +2,7 @@
 #!desc=底栏精简为首页 / 聊天 / 我的，净化弹窗与推荐。原 Quantumult X 规则（拼多多 8.29.0，2026-11-04 更新）转换的 Loon 版，脚本仍引用原作者仓库，作者更新脚本后会自动生效。
 #!author=怎么肥事 (ZenmoFeiShi)
 #!homepage=https://github.com/ZenmoFeiShi/Qx
+#!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/87/59/ef/8759ef70-c24c-7779-dc29-56e3768f8ebf/AppIcon-0-0-1x_U007emarketing-0-8-0-0-85-220.png/512x512bb.jpg
 #!tag=拼多多,去广告,净化
 
 [Rule]
