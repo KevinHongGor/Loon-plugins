@@ -1,0 +1,20 @@
+#!name = 微博净化[墨鱼版]
+#!desc = 微博国内版广告净化与界面调整（墨鱼手记 ddgksf2013），含可视化设置页
+#!author = ddgksf2013[https://t.me/ddgksf2021]
+#!tag = 去广告
+#!homepage = https://github.com/KevinHongGor/Loon-plugins
+#!date = 2026-12-20 22:45
+
+# 由 Quantumult X 版 WeiboEnhanced.conf (V0.1.53) 转换，脚本引用 ifflagged/Romeo 镜像（v0.1.60）
+# 与仓库里的 Weibo.lpx 功能重叠，不要两个同时启用
+
+[Script]
+http-request ^https://api\.weibo\.cn/__qx_weibo_settings__/(?:api/config)?(?=[?#]|$) script-path = https://raw.githubusercontent.com/ifflagged/Romeo/main/Modules/JavaScript/ddgksf2013/WeiboEnhanced/ddgksf2013_weibo_json.js, timeout = 60, tag = 微博净化[墨鱼版]设置
+http-request ^https://api\.weibo\.cn/__qx_weibo_settings__/api/(?:save|reset)(?=[?#]|$) script-path = https://raw.githubusercontent.com/ifflagged/Romeo/main/Modules/JavaScript/ddgksf2013/WeiboEnhanced/ddgksf2013_weibo_json.js, requires-body = true, timeout = 60, tag = 微博净化[墨鱼版]设置
+http-response ^https?://api\.weibo\.cn(?:/2/statuses/container_timeline_hot|/2/statuses/container_positive|/2/guest/container_timeline_hot|/2/statuses/container_timeline_unread|/2/statuses/container_timeline|/2/flowlist|/2/live/media_homelist|/2/remind/hometab_dot|/2/remind/unread_count|/2/statuses/container_detail|/2/statuses/container_detail_comment|/2/statuses/container_detail_forward|/2/statuses/variety|/2/comments/build_comments|/2/search/finder|/2/search/container_timeline|/2/search/container_discover|/2/!/was/finder/searchbarchange|/2/cardlist|/2/flowpage|/2/searchall|/2/profile/me|/2/profile/container_timeline|/2/video/flow_stream|/2/video/flow_stream_cache|/2/push/daily|/2/push/active|/2/push/info|/2/guest/push_active|/2/groups/allgroups/v2|/2/client/abserver_list|/2/checkin/show|/2/video/remind_info|/2/video/home_channels)(?=[?#]|$) script-path = https://raw.githubusercontent.com/ifflagged/Romeo/main/Modules/JavaScript/ddgksf2013/WeiboEnhanced/ddgksf2013_weibo_json.js, requires-body = true, timeout = 60, tag = 微博净化[墨鱼版]
+http-response ^https?://bootpreload\.uve\.weibo\.com(?:/v2/ad/preload)(?=[?#]|$) script-path = https://raw.githubusercontent.com/ifflagged/Romeo/main/Modules/JavaScript/ddgksf2013/WeiboEnhanced/ddgksf2013_weibo_json.js, requires-body = true, timeout = 60, tag = 微博净化[墨鱼版]
+http-response ^https?://bootrealtime\.uve\.weibo\.com(?:/v3/ad/realtime)(?=[?#]|$) script-path = https://raw.githubusercontent.com/ifflagged/Romeo/main/Modules/JavaScript/ddgksf2013/WeiboEnhanced/ddgksf2013_weibo_json.js, requires-body = true, timeout = 60, tag = 微博净化[墨鱼版]
+http-response ^https?://wbapp\.uve\.weibo\.com(?:/wbapplua/wbpullad\.lua)(?=[?#]|$) script-path = https://raw.githubusercontent.com/ifflagged/Romeo/main/Modules/JavaScript/ddgksf2013/WeiboEnhanced/ddgksf2013_weibo_json.js, requires-body = true, timeout = 60, tag = 微博净化[墨鱼版]
+
+[MitM]
+hostname = api.weibo.cn, bootpreload.uve.weibo.com, bootrealtime.uve.weibo.com, wbapp.uve.weibo.com
