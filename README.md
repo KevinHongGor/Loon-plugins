@@ -18,6 +18,8 @@
 | Redirect | 仿冒软件官网跳转官方站、网站重定向 | [一键导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2FKevinHongGor%2FLoon-plugins%2Fmain%2FRedirect.lpx) | https://raw.githubusercontent.com/KevinHongGor/Loon-plugins/main/Redirect.lpx |
 | 微信 | 公众号、小程序去广告，外部链接解锁 | [一键导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2FKevinHongGor%2FLoon-plugins%2Fmain%2FWeChat.lpx) | https://raw.githubusercontent.com/KevinHongGor/Loon-plugins/main/WeChat.lpx |
 | Telegram | t.me 外部链接跳转到指定客户端（默认 Nicegram） | [一键导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2FKevinHongGor%2FLoon-plugins%2Fmain%2FTelegram.lpx) | https://raw.githubusercontent.com/KevinHongGor/Loon-plugins/main/Telegram.lpx |
+| 迅雷 | 过滤迅雷广告、解锁部分会员 | [一键导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2FKevinHongGor%2FLoon-plugins%2Fmain%2FThunderCloudDisk.lpx) | https://raw.githubusercontent.com/KevinHongGor/Loon-plugins/main/ThunderCloudDisk.lpx |
+| 百度网盘 | 过滤百度网盘广告、解锁部分 SVIP | [一键导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2FKevinHongGor%2FLoon-plugins%2Fmain%2FBaiduNetDisk.lpx) | https://raw.githubusercontent.com/KevinHongGor/Loon-plugins/main/BaiduNetDisk.lpx |
 
 `pdddk-loon.js` 是拼多多打卡的 Loon 适配脚本，由 `pdddk.plugin` 引用，请勿删除。
 `JD_remove_ads.js` 是京东去广告脚本，由 `Jingdong.lpx` 引用，请勿删除。
