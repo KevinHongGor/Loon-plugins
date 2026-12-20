@@ -1,0 +1,31 @@
+#!name = Telegram
+#!desc = Telegram外部链接跳转，可选择Telegram、Swiftgram、Turrit、iMe、Nicegram、Lingogram。
+#!openUrl = https://apps.apple.com/app/id686449807
+#!author = Okvist[https://github.com/kangjifanGithub]
+#!tag = 功能增强
+#!system = 
+#!system_version = 
+#!loon_version = 3.3.7(921)
+#!homepage = https://github.com/kangjifanGithub/iOS_proxy/blob/main/Loon/sooyaabo/README.md
+#!icon = https://raw.githubusercontent.com/kangjifanGithub/iOS_proxy/main/Loon/sooyaabo/icon/App-Icon/Telegram-01.png
+#!date = 2026-12-20 22:55
+
+# 2025-09-06
+# https://github.com/Repcz/Tool/blob/X/Surge/Module/Function/FKTG.sgmodule
+
+[Argument]
+t.me_redirect = select, "Nicegram", "Telegram", "Swiftgram", "Turrit", "iMe", "Lingogram", tag = 跳转至对应客户端
+
+[Rule]
+DOMAIN-SUFFIX, swiftgram.app, PROXY
+DOMAIN-SUFFIX, iturrit.com, PROXY
+DOMAIN-SUFFIX, imem.app, PROXY
+DOMAIN-SUFFIX, nicegram.app, PROXY
+DOMAIN-SUFFIX, nicegram.cloud, PROXY
+DOMAIN-SUFFIX, intentchat.app, PROXY
+
+[Script]
+http-response (https:\/\/)?t\.me\/(.+) script-path = https://raw.githubusercontent.com/kangjifanGithub/iOS_proxy/refs/heads/main/Loon/sooyaabo/Script/Telegram/t.me_redirect.js, requires-body = false, tag = [Telegram]t.me重定向, argument=[{t.me_redirect}]
+
+[MitM]
+hostname = t.me
