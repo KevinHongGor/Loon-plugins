@@ -11,7 +11,7 @@
 http-request ^https?:\/\/(((client|apm|h)\.app\.coc\.10086\.cn|clientaccess\.10086\.cn)\/biz-orange\/|h\.app\.coc\.10086\.cn\/ngpsie\/|wx\.10086\.cn\/(qwhdsso\/appTokenLogin|qwhdhub\/api\/mark\/)) script-path = https://raw.githubusercontent.com/Jane-Rui/loon/main/Plugin/10086.js, requires-body = true, timeout = 35, tag = 中国移动获取凭据
 
 # 每天 11:00 自动签到
-cron "0 11 * * *" script-path = https://raw.githubusercontent.com/Jane-Rui/loon/main/Plugin/10086_task.js, timeout = 60, tag = 中国移动自动签到
+cron "50 10 * * *" script-path = https://raw.githubusercontent.com/Jane-Rui/loon/main/Plugin/10086_task.js, timeout = 60, tag = 中国移动自动签到
 
 # 手动签到（脚本列表点运行）
 generic script-path = https://raw.githubusercontent.com/Jane-Rui/loon/main/Plugin/10086_task.js, timeout = 60, tag = 中国移动手动签到
