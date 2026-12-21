@@ -4,11 +4,11 @@
 // 直接引用原脚本会在 Loon 里报错。本文件把这三个 API 映射到 Loon 的
 // $persistentStore / $notification.post / $httpClient，再加载并执行原脚本，
 // 这样原作者更新打卡逻辑后，这边会自动跟上。
-// 原脚本地址：https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/pdddk.js?v=1.0.0
+// 原脚本地址：https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/pdddk.js?v=1.1.2
 
-var PDD_UPSTREAM_URL = "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/pdddk.js?v=1.0.0";
-var PDD_CACHE_KEY = "pdd_loon_upstream_cache_v1";
-var PDD_CACHE_TIME_KEY = "pdd_loon_upstream_cache_time_v1";
+var PDD_UPSTREAM_URL = "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/pdddk.js?v=1.1.2";
+var PDD_CACHE_KEY = "pdd_loon_upstream_cache_v2";
+var PDD_CACHE_TIME_KEY = "pdd_loon_upstream_cache_time_v2";
 var PDD_CACHE_TTL = 12 * 60 * 60 * 1000; // 原脚本缓存 12 小时，避免每个请求都重新下载
 
 // QX: $prefs.valueForKey(key) / $prefs.setValueForKey(value, key)

@@ -1,9 +1,9 @@
 #!name=拼多多打卡（自动获取 CK）
-#!desc=每日 09:00、10:00、11:00 各自动打卡一次，自动获取与刷新 CK。首次使用请打开拼多多 → 百亿补贴会员页（打卡页）一次，看到“CK 获取成功”通知后即可。由 Quantumult X 版转换，脚本经 Loon 适配层加载原作者脚本。
+#!desc=每日 09:00、10:00、11:00 各自动打卡一次并自动点亮消费券（原作者 v1.1.2），自动获取与刷新 CK。首次使用请打开拼多多 → 百亿补贴会员页（打卡页）一次，看到“CK 获取成功”通知后即可。由 Quantumult X 版转换，脚本经 Loon 适配层加载原作者脚本。
 #!author=TG@ZenMoFiShi
 #!homepage=https://github.com/ZenmoFeiShi/Qx
 #!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/87/59/ef/8759ef70-c24c-7779-dc29-56e3768f8ebf/AppIcon-0-0-1x_U007emarketing-0-8-0-0-85-220.png/512x512bb.png
-#!date=2026-12-21 01:00
+#!date=2026-12-21 16:50
 #!tag=拼多多,签到,打卡
 
 [Script]
