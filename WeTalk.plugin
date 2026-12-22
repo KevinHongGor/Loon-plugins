@@ -1,0 +1,18 @@
+#!name=WeTalk签到与视频奖励（自动获取 CK）
+#!desc=每日自动签到并完成 5 次视频奖励，自动获取与刷新 CK。签到时间可在插件参数里修改 cron 表达式。首次使用请打开 WeTalk App 并登录，看到“CK 已获取”通知后即可。由 Quantumult X 版转换，脚本经 Loon 适配层加载原作者脚本。
+#!author=TG@ZenMoFiShi
+#!homepage=https://github.com/ZenmoFeiShi/Qx
+#!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/45/e6/49/45e64994-7147-60c8-6e7a-9c35f15afd20/AppIcon-WeTalk-1x_U007emarketing-0-5-0-sRGB-85-220-0.png/512x512bb.png
+#!date=2026-12-22 16:10
+#!tag=WeTalk,签到
+
+[Argument]
+cron = input,"55 8 * * *",tag=签到时间(cron),desc=cron 表达式：分 时 日 月 周。例 55 8 * * * 表示每天 08:55
+
+[Script]
+http-request ^https:\/\/api\\.wetalkapp\\.com\/app\/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo) script-path=https://raw.githubusercontent.com/KevinHongGor/Loon-plugins/main/wetalk-loon.js,timeout=10,tag=WeTalk获取CK
+http-response ^https:\/\/api\\.wetalkapp\\.com\/app\/getInviteCode script-path=https://raw.githubusercontent.com/KevinHongGor/Loon-plugins/main/wetalk-loon.js,requires-body=true,timeout=10,tag=WeTalk获取邀请码
+cron {cron} script-path=https://raw.githubusercontent.com/KevinHongGor/Loon-plugins/main/wetalk-loon.js,timeout=300,tag=WeTalk签到与视频奖励
+
+[MitM]
+hostname = api.wetalkapp.com

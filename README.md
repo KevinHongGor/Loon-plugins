@@ -25,6 +25,8 @@
 | 中国移动 | 去除中国移动 App 启动页/悬浮/弹窗广告 | [一键导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2FKevinHongGor%2FLoon-plugins%2Fmain%2FChinaMobile.lpx) | https://raw.githubusercontent.com/KevinHongGor/Loon-plugins/main/ChinaMobile.lpx |
 | 中国移动自动签到 | 获取 Cookie 后每天 11:00 自动签到领奖 | [一键导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2FKevinHongGor%2FLoon-plugins%2Fmain%2FChinaMobileCheckin.lpx) | https://raw.githubusercontent.com/KevinHongGor/Loon-plugins/main/ChinaMobileCheckin.lpx |
 | 美的服务签到 | 每日 10:50 自动签到（微信小程序） | [一键导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2FKevinHongGor%2FLoon-plugins%2Fmain%2FMidea.plugin) | https://raw.githubusercontent.com/KevinHongGor/Loon-plugins/main/Midea.plugin |
+| WeTalk 签到 | 每日签到+5次视频奖励，cron 可在插件里改 | [一键导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2FKevinHongGor%2FLoon-plugins%2Fmain%2FWeTalk.plugin) | https://raw.githubusercontent.com/KevinHongGor/Loon-plugins/main/WeTalk.plugin |
+| PingMe 签到 | 每日签到+5次视频奖励，cron 可在插件里改 | [一键导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2FKevinHongGor%2FLoon-plugins%2Fmain%2FPingMe.plugin) | https://raw.githubusercontent.com/KevinHongGor/Loon-plugins/main/PingMe.plugin |
 
 `pdddk-loon.js` 是拼多多打卡的 Loon 适配脚本，由 `pdddk.plugin` 引用，请勿删除。
 `JD_remove_ads.js` 是京东去广告脚本，由 `Jingdong.lpx` 引用，请勿删除。

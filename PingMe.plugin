@@ -1,0 +1,18 @@
+#!name=PingMe签到+视频奖励（自动获取 CK）
+#!desc=每日自动签到并完成 5 次视频奖励，自动获取与刷新 CK。签到时间可在插件参数里修改 cron 表达式。首次使用请打开 PingMe App 并登录，看到“CK 已获取”通知后即可。由 Quantumult X 版转换，脚本经 Loon 适配层加载原作者脚本。
+#!author=TG@ZenMoFiShi
+#!homepage=https://github.com/ZenmoFeiShi/Qx
+#!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple126/v4/ee/7a/87/ee7a8741-3d75-66f4-009c-14e0ab30475b/AppIcon-0-0-1x_U007emarketing-0-0-0-7-0-0-sRGB-0-0-0-GLES2_U002c0-512MB-85-220-0-0.png/512x512bb.png
+#!date=2026-12-22 16:10
+#!tag=PingMe,签到
+
+[Argument]
+cron = input,"25 8 * * *",tag=签到时间(cron),desc=cron 表达式：分 时 日 月 周。例 55 8 * * * 表示每天 08:55
+
+[Script]
+http-request ^https:\/\/api\\.pingmeapp\\.net\/app\/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo) script-path=https://raw.githubusercontent.com/KevinHongGor/Loon-plugins/main/pingme-loon.js,timeout=10,tag=PingMe获取CK
+http-response ^https:\/\/api\\.pingmeapp\\.net\/app\/getInviteCode script-path=https://raw.githubusercontent.com/KevinHongGor/Loon-plugins/main/pingme-loon.js,requires-body=true,timeout=10,tag=PingMe获取邀请码
+cron {cron} script-path=https://raw.githubusercontent.com/KevinHongGor/Loon-plugins/main/pingme-loon.js,timeout=300,tag=PingMe签到与视频奖励
+
+[MitM]
+hostname = api.pingmeapp.net
