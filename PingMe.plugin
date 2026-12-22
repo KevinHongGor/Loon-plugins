@@ -3,7 +3,7 @@
 #!author=TG@ZenMoFiShi
 #!homepage=https://github.com/ZenmoFeiShi/Qx
 #!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple126/v4/ee/7a/87/ee7a8741-3d75-66f4-009c-14e0ab30475b/AppIcon-0-0-1x_U007emarketing-0-0-0-7-0-0-sRGB-0-0-0-GLES2_U002c0-512MB-85-220-0-0.png/512x512bb.png
-#!date=2026-12-22 18:40
+#!date=2026-12-22 22:35
 #!tag=PingMe,签到
 
 [Argument]
@@ -11,8 +11,8 @@ captureCK = switch,true,tag=抓取 Cookie,desc=关闭后不再抓取/刷新 CK�
 cron = input,"25 8 * * *",tag=签到时间(cron),desc=cron 表达式：分 时 日 月 周。例 55 8 * * * 表示每天 08:55
 
 [Script]
-http-request ^https:\/\/api\\.pingmeapp\\.net\/app\/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo) script-path=https://raw.githubusercontent.com/KevinHongGor/Loon-plugins/main/pingme-loon.js,timeout=10,tag=PingMe获取CK,enable={captureCK}
-http-response ^https:\/\/api\\.pingmeapp\\.net\/app\/getInviteCode script-path=https://raw.githubusercontent.com/KevinHongGor/Loon-plugins/main/pingme-loon.js,requires-body=true,timeout=10,tag=PingMe获取邀请码,enable={captureCK}
+http-request ^https:\/\/api\.pingmeapp\.net\/app\/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo) script-path=https://raw.githubusercontent.com/KevinHongGor/Loon-plugins/main/pingme-loon.js,timeout=10,tag=PingMe获取CK,enable={captureCK}
+http-response ^https:\/\/api\.pingmeapp\.net\/app\/getInviteCode script-path=https://raw.githubusercontent.com/KevinHongGor/Loon-plugins/main/pingme-loon.js,requires-body=true,timeout=10,tag=PingMe获取邀请码,enable={captureCK}
 cron {cron} script-path=https://raw.githubusercontent.com/KevinHongGor/Loon-plugins/main/pingme-loon.js,timeout=300,tag=PingMe签到与视频奖励
 
 generic script-path=https://raw.githubusercontent.com/KevinHongGor/Loon-plugins/main/pingme-loon.js,timeout=300,tag=PingMe手动签到
