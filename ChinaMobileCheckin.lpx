@@ -4,14 +4,18 @@
 #!tag = 签到
 #!homepage = https://github.com/Jane-Rui/loon
 #!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/6c/b1/2b/6cb12b04-241d-1b2b-83b9-a73d04ff5200/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/512x512bb.png
-#!date=2026-12-21 01:00
+#!date=2026-12-22 16:15
+
+[Argument]
+captureCK = switch,true,tag=抓取 Cookie,desc=关闭后不再抓取/刷新 CK（已保存的 CK 仍可用于签到）
+cron = input,"0 11 * * *",tag=签到时间(cron),desc=cron 表达式：分 时 日 月 周
 
 [Script]
 # 获取 Cookie/凭据：打开中国移动 App 自动提取并立即签到一次
-http-request ^https?:\/\/(((client|apm|h)\.app\.coc\.10086\.cn|clientaccess\.10086\.cn)\/biz-orange\/|h\.app\.coc\.10086\.cn\/ngpsie\/|wx\.10086\.cn\/(qwhdsso\/appTokenLogin|qwhdhub\/api\/mark\/)) script-path = https://raw.githubusercontent.com/Jane-Rui/loon/main/Plugin/10086.js, requires-body = true, timeout = 35, tag = 中国移动获取凭据
+http-request ^https?:\/\/(((client|apm|h)\.app\.coc\.10086\.cn|clientaccess\.10086\.cn)\/biz-orange\/|h\.app\.coc\.10086\.cn\/ngpsie\/|wx\.10086\.cn\/(qwhdsso\/appTokenLogin|qwhdhub\/api\/mark\/)) script-path = https://raw.githubusercontent.com/Jane-Rui/loon/main/Plugin/10086.js, requires-body = true, timeout = 35, tag = 中国移动获取凭据,enable={captureCK}
 
-# 每天 10:50 自动签到
-cron "50 10 * * *" script-path = https://raw.githubusercontent.com/Jane-Rui/loon/main/Plugin/10086_task.js, timeout = 60, tag = 中国移动自动签到
+# 每天 11:00 自动签到
+cron {cron} script-path = https://raw.githubusercontent.com/Jane-Rui/loon/main/Plugin/10086_task.js, timeout = 60, tag = 中国移动自动签到
 
 # 手动签到（脚本列表点运行）
 generic script-path = https://raw.githubusercontent.com/Jane-Rui/loon/main/Plugin/10086_task.js, timeout = 60, tag = 中国移动手动签到

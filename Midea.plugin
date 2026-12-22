@@ -3,14 +3,18 @@
 #!author=TG@ZenMoFiShi
 #!homepage=https://github.com/ZenmoFeiShi/Qx
 #!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d9/af/ca/d9afca4f-46f6-29a3-943c-f5befbbd5789/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.png
-#!date=2026-12-22 11:05
+#!date=2026-12-22 16:15
 #!tag=美的,签到
 
+[Argument]
+captureCK = switch,true,tag=抓取 Cookie,desc=关闭后不再抓取/刷新 CK（已保存的 CK 仍可用于签到）
+cron = input,"50 10 * * *",tag=签到时间(cron),desc=cron 表达式：分 时 日 月 周
+
 [Script]
-http-response ^https:\/\/mcsp\.midea\.com\/api\/cms_bff\/mcsp-uc-mvip-bff\/app\/login\/wx\/mini\/getLoginInfo\.do script-path=https://raw.githubusercontent.com/KevinHongGor/Loon-plugins/main/midea-loon.js,requires-body=true,timeout=10,tag=美的服务获取CK
-http-request ^https:\/\/mcsp\.midea\.com\/api\/ script-path=https://raw.githubusercontent.com/KevinHongGor/Loon-plugins/main/midea-loon.js,timeout=10,tag=美的服务获取CK
-http-request ^https:\/\/mcsp-api\.midea\.com\/api\/ script-path=https://raw.githubusercontent.com/KevinHongGor/Loon-plugins/main/midea-loon.js,timeout=10,tag=美的服务获取CK
-cron "50 10 * * *" script-path=https://raw.githubusercontent.com/KevinHongGor/Loon-plugins/main/midea-loon.js,timeout=60,tag=美的服务签到
+http-response ^https:\/\/mcsp\.midea\.com\/api\/cms_bff\/mcsp-uc-mvip-bff\/app\/login\/wx\/mini\/getLoginInfo\.do script-path=https://raw.githubusercontent.com/KevinHongGor/Loon-plugins/main/midea-loon.js,requires-body=true,timeout=10,tag=美的服务获取CK,enable={captureCK}
+http-request ^https:\/\/mcsp\.midea\.com\/api\/ script-path=https://raw.githubusercontent.com/KevinHongGor/Loon-plugins/main/midea-loon.js,timeout=10,tag=美的服务获取CK,enable={captureCK}
+http-request ^https:\/\/mcsp-api\.midea\.com\/api\/ script-path=https://raw.githubusercontent.com/KevinHongGor/Loon-plugins/main/midea-loon.js,timeout=10,tag=美的服务获取CK,enable={captureCK}
+cron {cron} script-path=https://raw.githubusercontent.com/KevinHongGor/Loon-plugins/main/midea-loon.js,timeout=60,tag=美的服务签到
 
 [MitM]
 hostname = mcsp.midea.com, mcsp-api.midea.com
