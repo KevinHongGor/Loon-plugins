@@ -1,0 +1,23 @@
+#!name=顺丰快递
+#!desc=顺丰 App 与微信小程序同时净化：拦截 App 信息流广告、积分商城推荐，以及小程序广告、直播与活动推荐。合并自 fmz200 的顺丰快递与顺丰快递小程序两个插件。某些广告要清除缓存或者重新安装才会生效。
+#!author=奶思[https://github.com/fmz200], 怎么肥事[https://github.com/ZenmoFeiShi]
+#!homepage=https://github.com/fmz200/wool_scripts
+#!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/2c/a0/0e/2ca00ea5-5293-3635-d9ff-14c94eb7d692/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.png
+#!date=2026-12-23 17:30
+#!tag=顺丰,净化
+
+[Rewrite]
+# APP 净化（感谢【怎么肥事】分享）
+request if ${url} ~= /^https?:\/\/ucmp\.sf-express\.com\/proxy\/esgcempcore\/memberGoods\/pointMallService\/goodsList/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/ccsp-egmas\.sf-express\.com\/cx-app-video\/video\/app\/video\/labelClusterList/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/ccsp-egmas\.sf-express\.com\/cx-app-base\/base\/app\/ad\/queryInfoFlow/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/ccsp-egmas\.sf-express\.com\/cx-app-base\/base\/app\/bms\/queryRecommend/i then reject_dict(200)
+# 微信小程序净化
+request if ${url} ~= /^https?:\/\/mcs-mimp-web\.sf-express\.com\/mcs-mimp\/integralPlanet\/getCxAdvertiseList/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/ucmp-static\.sf-express\.com\/proxy\/wxbase\/wxTicket\/wxLiveStreamInfo\?pageNo/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/ucmp\.sf-express\.com\/proxy\/operation-platform\/info-flow-adver\/query/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/ucmp\.sf-express\.com\/proxy\/esgcempcore\/memberManage\/memberEquity\/queryRecommendEquity/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/ucmp\.sf-express\.com\/proxy\/esgcempcore\/memberActLengthy\/fullGiveActivityService\/fullGiveInfo/i then reject_dict(200)
+
+[MITM]
+hostname = ccsp-egmas.sf-express.com, ucmp.sf-express.com, mcs-mimp-web.sf-express.com, ucmp-static.sf-express.com
