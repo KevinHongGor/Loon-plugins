@@ -30,3 +30,13 @@
 
 `pdddk-loon.js` 是拼多多打卡的 Loon 适配脚本，由 `pdddk.plugin` 引用，请勿删除。
 `JD_remove_ads.js` 是京东去广告脚本，由 `Jingdong.lpx` 引用，请勿删除。
+
+---
+
+## 说明与致谢
+
+本仓库中的插件均非本人原创，而是从各位大佬的公开项目中搬运、转换（部分由 Quantumult X 版转成 Loon 版）或修复失效链接后整理到这里，纯粹是为了方便自己统一导入和更新使用，不用于任何商业用途。插件的版权归原作者所有，如有侵权或原作者希望下架，请联系我，我会立即删除。
+
+免责声明：本仓库内容仅供学习交流，使用插件产生的任何后果（包括但不限于账号风险、数据问题）由使用者自行承担，与本人及原作者无关。请勿将插件用于违反相关服务条款或法律法规的用途。
+
+感谢以下作者的无私分享（排名不分先后）：@ZenmoFeiShi、@Jane-Rui、@Yuheng0101、@RuCu6、@fmz200、@blackmatrix7、@devchristian1337、@huskydsb、@mieqq、@kokoryh、@chxm1023、@ddgksf2013、@zZPiglet、@zirawell、@Keywos、@anyehttp、@zmqcherish、@neishe321、@Maasea、@githubdulong、@wf021325、@mw418、@Marol62926、@kangjifanGithub，以及可莉🅥（@luestr）和 GieGie777 等所有为这些插件付出过的大佬们。
