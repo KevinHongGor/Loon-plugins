@@ -2,8 +2,8 @@
 #!desc=一点点奶茶（alittleTea+）小程序每日签到与连签天数奖励核对、自动补签（仅消耗已有次数、不自动下单）、订阅保持50积分领取与分享积分任务（周上限100积分），自动获取并用 openid+unionid 自动刷新 CK。签到时间可在插件参数里修改 cron 表达式。首次使用请打开微信一点点奶茶小程序「我的/签到页」一次，看到 CK 获取成功通知后即可。由 Quantumult X 版转换，脚本经 Loon 适配层加载原作者脚本。
 #!author=TG@ZenMoFiShi
 #!homepage=https://github.com/ZenmoFeiShi/Qx
-#!icon=https://avatars.githubusercontent.com/ZenmoFeiShi
-#!date=2026-12-24 16:05
+#!icon=https://www.alittle-tea.com/images/touch-icon/apple-icon-152x152.png
+#!date=2026-12-24 16:10
 #!tag=一点点,签到
 
 [Argument]
