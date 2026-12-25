@@ -1,89 +1,54 @@
 /**
- * 抓取 music.163.com 请求中的 Cookie、MConfigInfo、UserAgent
- * 适配 Loon http-request 脚本
+ * 查看已抓取的网易云凭证（在 Loon 里手动运行）
+ * 完整数据由 $persistentStore 的 NCM_CAPTURED_CREDS 键提供
  */
 (() => {
-  const req = typeof $request !== "undefined" ? $request : null;
-  if (!req) {
+  const raw = $persistentStore.read("NCM_CAPTURED_CREDS");
+  if (!raw) {
+    $notification.post(
+      "网易云凭证",
+      "还没有抓到",
+      "先启用「网易云请求凭证抓取」，再打开网易云音乐触发请求"
+    );
     $done({});
     return;
   }
 
-  const headers = req.headers || {};
-  const url = req.url || "";
-  const body = typeof req.body === "string" ? req.body : "";
-
-  const getHeaderCI = (obj, targetKey) => {
-    const lower = targetKey.toLowerCase();
-    for (const k of Object.keys(obj)) {
-      if (k.toLowerCase() === lower) return obj[k];
-    }
-    return "";
-  };
-
-  const extractParam = (text, keys) => {
-    if (!text) return "";
-    for (const key of keys) {
-      const qMatch = text.match(new RegExp("(?:^|[?&#])" + key + "=([^&#]+)", "i"));
-      if (qMatch && qMatch[1]) {
-        try {
-          return decodeURIComponent(qMatch[1]);
-        } catch (_) {
-          return qMatch[1];
-        }
-      }
-      const jMatch = text.match(new RegExp('"' + key + '"\\s*:\\s*"([^"]*)"', "i"));
-      if (jMatch && typeof jMatch[1] === "string") {
-        return jMatch[1];
-      }
-    }
-    return "";
-  };
-
-  const cookie = getHeaderCI(headers, "cookie");
-  const userAgent = getHeaderCI(headers, "user-agent");
-  // 网易云实际发送的请求头是 mconfig-info（带连字符），优先按它读取
-  const mConfigInfo =
-    getHeaderCI(headers, "mconfig-info") ||
-    getHeaderCI(headers, "MConfigInfo") ||
-    extractParam(url, ["MConfigInfo", "mconfiginfo", "mconfig-info"]) ||
-    extractParam(body, ["MConfigInfo", "mconfiginfo", "mconfig-info"]);
-
-  if (cookie || mConfigInfo) {
-    const payload = {
-      updatedAt: new Date().toISOString(),
-      url,
-      Cookie: cookie || "",
-      MConfigInfo: mConfigInfo || "",
-      UserAgent: userAgent || ""
-    };
-
-    if (typeof $persistentStore !== "undefined") {
-      $persistentStore.write(JSON.stringify(payload, null, 2), "NCM_CAPTURED_CREDS");
-    }
-
-    const lastCookie = typeof $persistentStore !== "undefined"
-      ? $persistentStore.read("NCM_LAST_COOKIE")
-      : "";
-
-    if (cookie && cookie !== lastCookie) {
-      if (typeof $persistentStore !== "undefined") {
-        $persistentStore.write(cookie, "NCM_LAST_COOKIE");
-      }
-
-      const title = "网易云凭证已捕获";
-      const subtitle = `MConfigInfo: ${mConfigInfo ? "已获取" : "未在明文/Header中找到"}`;
-      const content = [
-        `UA: ${userAgent ? userAgent.slice(0, 48) + "..." : "无"}`,
-        `Cookie: ${cookie.slice(0, 48)}...`,
-        mConfigInfo ? `MConfigInfo: ${mConfigInfo.slice(0, 48)}...` : ""
-      ].filter(Boolean).join("\n");
-
-      if (typeof $notification !== "undefined") {
-        $notification.post(title, subtitle, content);
-      }
-    }
+  let data;
+  try {
+    data = JSON.parse(raw);
+  } catch (e) {
+    $notification.post("网易云凭证", "存储内容解析失败", String(e));
+    $done({});
+    return;
   }
+
+  // 完整数据同时输出到 Loon 脚本日志
+  console.log("NCM_CAPTURED_CREDS: " + raw);
+
+  const cookie = data.Cookie || "";
+  const mconfig = data.MConfigInfo || "";
+  const userAgent = data.UserAgent || "";
+  const time = data.updatedAt || "";
+
+  $notification.post(
+    "网易云 Cookie",
+    "抓取时间：" + time,
+    cookie ? "点通知复制完整 Cookie（" + cookie.length + " 字）" : "没有抓到 Cookie",
+    { clipboard: cookie }
+  );
+  $notification.post(
+    "网易云 MConfigInfo",
+    "点通知复制完整 MConfigInfo",
+    mconfig ? "长度 " + mconfig.length : "没抓到（需要请求头 mconfig-info）",
+    { clipboard: mconfig }
+  );
+  $notification.post(
+    "网易云 UserAgent",
+    "点通知复制完整 UserAgent",
+    userAgent || "没有 UserAgent",
+    { clipboard: userAgent }
+  );
 
   $done({});
 })();
