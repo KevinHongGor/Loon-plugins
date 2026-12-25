@@ -34,6 +34,7 @@
 `pdddk-loon.js` 是拼多多打卡的 Loon 适配脚本，由 `pdddk.plugin` 引用，请勿删除。
 `JD_remove_ads.js` 是京东去广告脚本，由 `Jingdong.lpx` 引用，请勿删除。
 `wps-loon.js` 是 WPS 签到的修复适配脚本，由 `WPS.plugin` 引用，请勿删除。
+`netease-ads-loon.js` 是网易云音乐净化的修复适配脚本，由 `NeteaseMusic.lpx` 引用，请勿删除。
 
 ---
 
