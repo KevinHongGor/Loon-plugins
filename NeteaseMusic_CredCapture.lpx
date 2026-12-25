@@ -8,7 +8,7 @@
 RequiresBody = switch, false, true, tag = 读取请求体, desc = 是否读取明文请求体查找 MConfigInfo（若请求体为加密二进制建议保持关闭）
 
 [Script]
-http-request ^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/ script-path =https://github.com/KevinHongGor/Loon-plugins/capture_163_creds.js, requires-body = {RequiresBody}, timeout = 10, tag = 抓取网易云凭证
+http-request ^https?:\/\/(ipv4|interface\d*)\.music\.163\.com\/ script-path=https://raw.githubusercontent.com/KevinHongGor/Loon-plugins/main/capture_163_creds.js, requires-body={RequiresBody}, timeout=10, tag=抓取网易云凭证
 
 [MitM]
 hostname = interface*.music.163.com, ipv4.music.163.com
