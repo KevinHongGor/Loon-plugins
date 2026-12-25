@@ -34,7 +34,6 @@
 `pdddk-loon.js` 是拼多多打卡的 Loon 适配脚本，由 `pdddk.plugin` 引用，请勿删除。
 `JD_remove_ads.js` 是京东去广告脚本，由 `Jingdong.lpx` 引用，请勿删除。
 `wps-loon.js` 是 WPS 签到的修复适配脚本，由 `WPS.plugin` 引用，请勿删除。
-`netease-ads-loon.js` 是网易云音乐净化的修复适配脚本，由 `NeteaseMusic.lpx` 引用，请勿删除。
 
 ---
 
@@ -44,4 +43,4 @@
 
 免责声明：本仓库内容仅供学习交流，使用插件产生的任何后果（包括但不限于账号风险、数据问题）由使用者自行承担，与本人及原作者无关。请勿将插件用于违反相关服务条款或法律法规的用途。
 
-感谢以下作者的无私分享（排名不分先后）：[@ZenmoFeiShi](https://github.com/ZenmoFeiShi)、[@Jane-Rui](https://github.com/Jane-Rui)、[@Yuheng0101](https://github.com/Yuheng0101)、[@RuCu6](https://github.com/RuCu6)、[@fmz200](https://github.com/fmz200)、[@blackmatrix7](https://github.com/blackmatrix7)、[@devchristian1337](https://github.com/devchristian1337)、[@huskydsb](https://github.com/huskydsb)、[@mieqq](https://github.com/mieqq)、[@kokoryh](https://github.com/kokoryh)、[@chxm1023](https://github.com/chxm1023)、[@ddgksf2013](https://github.com/ddgksf2013)、[@zZPiglet](https://github.com/zZPiglet)、[@zirawell](https://github.com/zirawell)、[@Keywos](https://github.com/Keywos)、[@anyehttp](https://github.com/anyehttp)、[@zmqcherish](https://github.com/zmqcherish)、[@neishe321](https://github.com/neishe321)、[@Maasea](https://github.com/Maasea)、[@githubdulong](https://github.com/githubdulong)、[@wf021325](https://github.com/wf021325)、[@mw418](https://github.com/mw418)、[@Marol62926](https://github.com/Marol62926)、[@kangjifanGithub](https://github.com/kangjifanGithub)，以及可莉🅥（[@luestr](https://github.com/luestr)）、[@MaYIHEI](https://github.com/MaYIHEI) 和 GieGie777 等所有为这些插件付出过的大佬们。
+感谢以下作者的无私分享（排名不分先后）：[@ZenmoFeiShi](https://github.com/ZenmoFeiShi)、[@Jane-Rui](https://github.com/Jane-Rui)、[@Yuheng0101](https://github.com/Yuheng0101)、[@RuCu6](https://github.com/RuCu6)、[@fmz200](https://github.com/fmz200)、[@blackmatrix7](https://github.com/blackmatrix7)、[@devchristian1337](https://github.com/devchristian1337)、[@huskydsb](https://github.com/huskydsb)、[@mieqq](https://github.com/mieqq)、[@kokoryh](https://github.com/kokoryh)、[@chxm1023](https://github.com/chxm1023)、[@ddgksf2013](https://github.com/ddgksf2013)、[@zZPiglet](https://github.com/zZPiglet)、[@zirawell](https://github.com/zirawell)、[@Keywos](https://github.com/Keywos)、[@anyehttp](https://github.com/anyehttp)、[@zmqcherish](https://github.com/zmqcherish)、[@neishe321](https://github.com/neishe321)、[@Maasea](https://github.com/Maasea)、[@githubdulong](https://github.com/githubdulong)、[@wf021325](https://github.com/wf021325)、[@mw418](https://github.com/mw418)、[@Marol62926](https://github.com/Marol62926)、[@kangjifanGithub](https://github.com/kangjifanGithub)，以及可莉🅥（[@luestr](https://github.com/luestr)）、[@MaYIHEI](https://github.com/MaYIHEI)、[@Yu9191](https://github.com/Yu9191) 和 GieGie777 等所有为这些插件付出过的大佬们。

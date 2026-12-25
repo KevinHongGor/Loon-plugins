@@ -1,14 +1,14 @@
 #!name = 网易云音乐
-#!desc = 网易云音乐全面净化，可自定义界面样式。
+#!desc = 网易云音乐全面净化，可自定义界面样式。净化部分合并 Yu9191/githubdulong 2026-11-25 版：顶部 Tab、底部搜索隐藏与自定义名称、首页私房/红心相似卡片、流量弹窗、收银广告、xeapi 新接口覆盖。注意首页/顶部开关为开启=显示、关闭=隐藏，底部开关为开启=隐藏。
 #!openUrl = https://apps.apple.com/app/id590338362
-#!author = RuCu6[https://github.com/RuCu6], Keywos[https://github.com/Keywos], anyehttp[https://github.com/anyehttp], Yuheng0101[https://github.com/Yuheng0101], 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!author = RuCu6[https://github.com/RuCu6], Keywos[https://github.com/Keywos], anyehttp[https://github.com/anyehttp], Yuheng0101[https://github.com/Yuheng0101], 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md], Yu9191[https://github.com/Yu9191], githubdulong[https://github.com/githubdulong]
 #!tag = 去广告, 解锁会员
 #!system = 
 #!system_version = 
-#!loon_version = 3.3.7(921)
+#!loon_version = 3.5.1(978)
 #!homepage = https://github.com/sooyaaabo/LoonLab
 #!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/00/52/52/005252be-d3d9-1fe8-7c66-f46f7afd3b67/appIconNew-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.png
-#!date=2026-12-25 23:20
+#!date=2026-12-25 23:35
 
 # 2025-02-17 02:24:04
 # https://raw.githubusercontent.com/Keywos/rule/main/script/wy/wy.plugin
@@ -20,20 +20,33 @@
 # https://raw.githubusercontent.com/Yuheng0101/X/main/Scripts/NeteaseCloudMusic/netease.plugin
 
 [Argument]
-FX = switch, false, true, tag = 隐藏[底部-发现], desc = 是否隐藏底部发现标签
-MY = switch, false, true, tag = 隐藏[底部-漫游], desc = 是否隐藏底部漫游标签
-DT = switch, false, true, tag = 隐藏[底部-笔记], desc = 是否隐藏底部笔记标签
-GZ = switch, false, true, tag = 隐藏[底部-关注], desc = 是否隐藏底部关注标签
-
-PRGG = switch, false, true, tag = 隐藏[首页-问候语], desc = 是否隐藏首页问候语
-PRRK = switch, false, true, tag = 隐藏[首页-排行榜], desc = 是否隐藏首页排行榜
-PRDRD = switch, false, true, tag = 隐藏[首页-每日推荐], desc = 是否隐藏首页每日推荐
-PRSCVPT = switch, false, true, tag = 隐藏[首页-推荐歌单], desc = 是否隐藏首页推荐歌单
-PRST = switch, false, true, tag = 隐藏[首页-最近常听], desc = 是否隐藏首页最近常听
-PRRR = switch, false, true, tag = 隐藏[首页-雷达歌单], desc = 是否隐藏首页雷达歌单
-HMPR = switch, false, true, tag = 隐藏[首页-音乐合伙人], desc = 是否隐藏首页音乐合伙人
-PRMST = switch, false, true, tag = 隐藏[首页-推荐专属歌单], desc = 是否隐藏首页专属歌单
-PRCN = switch, false, true, tag = 隐藏[首页-你的专属歌单], desc = 是否隐藏首页你的专属歌单
+FX = switch,false,tag=[底部 Tab] 隐藏发现
+MY = switch,false,tag=[底部 Tab] 隐藏漫游
+DT = switch,true,tag=[底部 Tab] 隐藏笔记
+GZ = switch,true,tag=[底部 Tab] 隐藏关注
+SOU = switch,false,tag=[底部 Tab] 隐藏搜索
+SY_NAME = input,"",tag=[底部 Tab] 首页自定义名称,desc=留空保持原名
+WD_NAME = input,"",tag=[底部 Tab] 我的自定义名称,desc=留空保持原名
+MY_NAME = input,"",tag=[底部 Tab] 漫游自定义名称,desc=留空保持原名
+DT_NAME = input,"",tag=[底部 Tab] 笔记自定义名称,desc=留空保持原名
+FX_NAME = input,"",tag=[底部 Tab] 发现自定义名称,desc=留空保持原名
+XD = switch,true,tag=[顶部 Tab] 心动,desc=开启显示，关闭隐藏
+YY = switch,false,tag=[顶部 Tab] 音乐,desc=开启显示，关闭隐藏
+BK = switch,false,tag=[顶部 Tab] 播客,desc=开启显示，关闭隐藏
+TS = switch,false,tag=[顶部 Tab] 听书,desc=开启显示，关闭隐藏
+HDTAB = switch,false,tag=[顶部 Tab] 显示活动 Tab,desc=开启显示，关闭隐藏
+PRGG = switch,false,tag=[首页] 问候语,desc=开启显示，关闭隐藏
+PRDRD = switch,true,tag=[首页] 每日推荐,desc=开启显示，关闭隐藏
+PRSCVPT = switch,true,tag=[首页] 推荐歌单,desc=开启显示，关闭隐藏
+PRST = switch,true,tag=[首页] 最近常听,desc=开启显示，关闭隐藏
+HMPR = switch,false,tag=[首页] 音乐合伙人,desc=开启显示，关闭隐藏
+PRRR = switch,true,tag=[首页] 雷达歌单,desc=开启显示，关闭隐藏
+PRRK = switch,true,tag=[首页] 排行榜,desc=开启显示，关闭隐藏
+PRMST = switch,true,tag=[首页] 推荐专属歌单,desc=开启显示，关闭隐藏
+PRCN = switch,true,tag=[首页] 你的专属歌单,desc=开启显示，关闭隐藏
+PRPRS = switch,true,tag=[首页] 私房推荐歌曲,desc=开启显示，关闭隐藏
+PRRSS = switch,true,tag=[首页] 红心相似歌曲,desc=开启显示，关闭隐藏
+LogLevel = select,"info","off","error","warn","debug","all",tag=[调试] 日志级别,desc=排错时切到 debug 可看到 Settings/handler 内部日志
 
 Music163_VIP_Shared = switch, false, true, tag = 启用[共享会员], desc = 是否启用网易云音乐共享会员
 Cookie = input, "", tag = Cookie, desc = 请填写Cookie值
@@ -71,6 +84,16 @@ DOMAIN, ipv6.music.163.com, REJECT
 # 主页播客推荐
 ^https:\/\/(ipv4|interface\d?)\.music\.163\.com\/eapi\/my\/podcast\/tab\/recommend reject-dict
 
+# 广告接口
+request if ${url} ~= /^https?:\/\/(ipv4|interface\d?)\.music\.163.com\/x?e?api\/ad/ then reject_dict(200)
+request if ${url} ~= /^https?:\/\/interface\d?\.music\.163\.com\/[wx]?e?api\/(?:side-bar\/mini-program\/music-service\/account|delivery\/(batch-deliver|deliver)|moment\/tab\/info\/get|yunbei\/account\/entrance\/get)/ then reject_dict(200)
+request if ${url} ~= /^https?:\/\/music\.163\.com\/x?eapi\/delivery\/(batch-deliver|deliver)/ then reject_dict(200)
+request if ${url} ~= /^https?:\/\/interface\d?\.music\.163\.com\/x?eapi\/(?:resource\/comments?\/musiciansaid|community\/friends\/fans-group\/artist\/group\/get|user\/sub\/artist|music\/songshare\/text\/recommend\/get|mine\/applet\/redpoint|resniche\/position\/play\/new\/get)/ then reject_dict(200)
+request if ${url} ~= /^https?:\/\/interface\d?\.music\.163.com\/[wx]?e?api\/search\/default/ then reject_dict(200)
+request if ${url} ~= /^https?:\/\/interface\d?\.music\.163.com\/[wx]?e?api\/(?:search\/(chart|rcmd\/keyword|specialkeyword)|resource-exposure\/|activity\/bonus\/playpage\/time\/query)/ then reject_dict(200)
+request if ${url} ~= /^https?:\/\/interface\d?\.music\.163.com\/x?eapi\/(?:mlivestream\/entrance\/playpage|link\/(position\/show\/strategy|scene\/show)|ios\/version|v\d\/content\/exposure\/comment\/banner)/ then reject_dict(200)
+request if ${url} ~= /^https?:\/\/interface\d?\.music\.163\.com\/store\/x?e?api\/(webconfig|entryconfig)/ then reject_dict(200)
+
 [Script]
 #----------  Yuheng0101 ----------#
 # 解锁黑胶音乐
@@ -100,26 +123,38 @@ http-request ^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/eapi\/vipauth\/ap
 
 #----------  广告过滤 ----------#
 # 热推、有话想说、分享一下、歌曲下的祝福等小提示、评论区、乐迷、星评等级、关注等图标
-http-response ^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/eapi\/(?:batch|v2\/resource\/comment\/floor\/get) script-path = https://raw.githubusercontent.com/KevinHongGor/Loon-plugins/main/netease-ads-loon.js, requires-body = true, binary-body-mode = true, timeout = 20, tag = [网易云音乐]评论区
 
 # 推荐、home、主页
-http-response ^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/eapi\/(?:homepage\/block\/page|link\/page\/rcmd\/(?:block\/resource\/multi\/refresh|resource\/show)) script-path = https://raw.githubusercontent.com/KevinHongGor/Loon-plugins/main/netease-ads-loon.js, requires-body = true, binary-body-mode = true, timeout = 20, tag = [网易云音乐]主页, argument=[{PRGG},{PRRK},{PRDRD},{PRSCVPT},{PRST},{PRRR},{HMPR},{PRMST},{PRCN}]
 
 # 底部Tab
-http-response ^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/eapi\/link\/home\/framework\/tab script-path = https://raw.githubusercontent.com/KevinHongGor/Loon-plugins/main/netease-ads-loon.js, requires-body = true, binary-body-mode = true, timeout = 20, tag = [网易云音乐]底部Tab, argument=[{MY},{DT},{FX},{GZ}]
-http-response ^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/eapi\/link\/home\/framework\/top\/tab script-path = https://raw.githubusercontent.com/KevinHongGor/Loon-plugins/main/netease-ads-loon.js, requires-body = true, binary-body-mode = true, timeout = 20, tag = [网易云音乐]顶部Tab, argument=[{MY},{DT},{FX},{GZ}]
 
 # 发现页
-http-response ^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/eapi\/link\/page\/discovery\/resource\/show script-path = https://raw.githubusercontent.com/KevinHongGor/Loon-plugins/main/netease-ads-loon.js, requires-body = true, binary-body-mode = true, timeout = 20, tag = [网易云音乐]发现页
 
 # 播放音效
-# http-response ^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/eapi\/song\/play\/more\/list\/v\d script-path = https://raw.githubusercontent.com/KevinHongGor/Loon-plugins/main/netease-ads-loon.js, requires-body = true, binary-body-mode = true, timeout = 20, tag = [网易云音乐]播放音效
 
 # 我的页面
-http-response ^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/eapi\/link\/position\/show\/resource script-path = https://raw.githubusercontent.com/KevinHongGor/Loon-plugins/main/netease-ads-loon.js, requires-body = true, binary-body-mode = true, timeout = 20, tag = [网易云音乐]我的页面
 
 # 显示未关注你的人
-http-response ^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/eapi\/user\/follow\/users\/mixed\/get script-path = https://raw.githubusercontent.com/KevinHongGor/Loon-plugins/main/netease-ads-loon.js, requires-body = true, binary-body-mode = true, timeout = 20, tag = [网易云音乐]显示未关注你的人
+
+http-response ^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/(batch|v\d\/resource\/comment\/floor\/get|v1\/user\/info|resource\/comments\/reply\/preload|comment\/feed\/inserted\/resources\/combined) script-path=https://raw.githubusercontent.com/githubdulong/Script/master/BabyBackup/NeteasemusicAd/wyyad.js, requires-body=true, binary-body-mode=true, timeout=20, tag=网易广告, argument=LogLevel={LogLevel}
+
+http-response ^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/sp\/flow\/popup\/query script-path=https://raw.githubusercontent.com/githubdulong/Script/master/BabyBackup/NeteasemusicAd/wyyad.js, requires-body=true, binary-body-mode=true, timeout=20, tag=流量弹窗, argument=LogLevel={LogLevel}
+
+http-response ^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/link\/home\/framework\/tab script-path=https://raw.githubusercontent.com/githubdulong/Script/master/BabyBackup/NeteasemusicAd/wyyad.js, requires-body=true, binary-body-mode=true, timeout=20, tag=底部标签, argument=FX={FX}&MY={MY}&DT={DT}&GZ={GZ}&SOU={SOU}&SY_NAME={SY_NAME}&WD_NAME={WD_NAME}&MY_NAME={MY_NAME}&DT_NAME={DT_NAME}&FX_NAME={FX_NAME}&LogLevel={LogLevel}
+
+http-response ^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/link\/home\/framework\/top\/tab script-path=https://raw.githubusercontent.com/githubdulong/Script/master/BabyBackup/NeteasemusicAd/wyyad.js, requires-body=true, binary-body-mode=true, timeout=20, tag=顶部标签, argument=XD={XD}&YY={YY}&BK={BK}&TS={TS}&HDTAB={HDTAB}&LogLevel={LogLevel}
+
+http-response ^https?:\/\/((ipv4|interface\d?)\.)?music\.163\.com\/x?e?api\/vipactivity\/app\/cashier\/setting\/get script-path=https://raw.githubusercontent.com/githubdulong/Script/master/BabyBackup/NeteasemusicAd/wyyad.js, requires-body=true, binary-body-mode=true, timeout=20, tag=收银广告, argument=LogLevel={LogLevel}
+
+http-response ^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/(homepage\/block\/page|link\/page\/rcmd\/(resource\/show|block\/resource\/multi\/refresh)) script-path=https://raw.githubusercontent.com/githubdulong/Script/master/BabyBackup/NeteasemusicAd/wyyad.js, requires-body=true, binary-body-mode=true, timeout=20, tag=首页推荐, argument=PRGG={PRGG}&PRDRD={PRDRD}&PRSCVPT={PRSCVPT}&PRST={PRST}&HMPR={HMPR}&PRRR={PRRR}&PRRK={PRRK}&PRMST={PRMST}&PRCN={PRCN}&PRPRS={PRPRS}&PRRSS={PRRSS}&LogLevel={LogLevel}
+
+http-response ^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/link\/page\/discovery\/resource\/show script-path=https://raw.githubusercontent.com/githubdulong/Script/master/BabyBackup/NeteasemusicAd/wyyad.js, requires-body=true, binary-body-mode=true, timeout=20, tag=发现页面, argument=LogLevel={LogLevel}
+
+http-response ^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/link\/position\/show\/resource script-path=https://raw.githubusercontent.com/githubdulong/Script/master/BabyBackup/NeteasemusicAd/wyyad.js, requires-body=true, binary-body-mode=true, timeout=20, tag=我的页面, argument=LogLevel={LogLevel}
+
+http-response ^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/user\/follow\/users\/mixed\/get script-path=https://raw.githubusercontent.com/githubdulong/Script/master/BabyBackup/NeteasemusicAd/wyyad.js, requires-body=true, binary-body-mode=true, timeout=20, tag=关注列表, argument=LogLevel={LogLevel}
+
+http-request ^https?:\/\/music\.163\.com\/wyy-settings script-path=https://raw.githubusercontent.com/githubdulong/Script/master/BabyBackup/NeteasemusicAd/wyyad.js, timeout=20, tag=净化设置, argument=LogLevel={LogLevel}
 
 [MitM]
-hostname = interface*.music.163.com, ipv4.music.163.com
+hostname = music.163.com, ipv4.music.163.com, interface.music.163.com, interface*.music.163.com
