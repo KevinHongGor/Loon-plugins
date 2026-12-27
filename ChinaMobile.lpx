@@ -1,32 +1,30 @@
 #!name = 中国移动
-#!desc = 去除中国移动 App 启动页、首页悬浮、弹窗等肉眼可见的广告（活动 H5 内广告不在处理范围）
-#!author = Yuheng0101[https://github.com/Yuheng0101]
+#!desc = 中国移动 App 全方位去广告净化（Tag36 整合 ZenmoFeiShi 2026-12-19 版，仅净化不含签到）。开关可在 App 内「我的 → 我的服务 → 净化设置」修改，App 内保存优先于插件参数。
+#!author = Tag36[https://github.com/Tag36], ZenmoFeiShi[https://github.com/ZenmoFeiShi]
 #!tag = 去广告
-#!homepage = https://github.com/Yuheng0101/X
+#!homepage = https://github.com/Tag36/Surge
 #!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/6c/b1/2b/6cb12b04-241d-1b2b-83b9-a73d04ff5200/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/512x512bb.png
-#!date=2026-12-21 01:00
+#!date=2026-12-27 13:05
+
+[Argument]
+HideTopFamily = switch,false,tag=隐藏首页顶部「爱家」
+HideTopAge = switch,false,tag=隐藏首页顶部「网龄」
+HideTopPhone = switch,false,tag=隐藏首页顶部「手机」
+HideTopNearby = switch,false,tag=隐藏首页顶部「附近厅」
+HideTopAI = switch,false,tag=隐藏首页顶部「AI 尝鲜」
+HideTopEnterprise = switch,false,tag=隐藏首页顶部「政企」
+HideBottomAI = switch,true,tag=隐藏底部 AI/灵犀入口
+HideBottomVideo = switch,false,tag=隐藏底栏「视频/探索/娱乐」
 
 [Rewrite]
-# 弹窗
-^https?:\/\/h\.app\.coc\.10086\.cn\/biz-orange\/DH\/popupWindow\/getDetail reject-dict
+^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/init\/startInit reject-dict
+^https:\/\/h\.app\.coc\.10086\.cn\/cmccpure\/icon\.png 302 https://raw.githubusercontent.com/KevinHongGor/Loon-plugins/main/cmcc-icon.png
+^https:\/\/h\.app\.coc\.10086\.cn\/cmccpure\/comm_sel\.png 302 https://raw.githubusercontent.com/KevinHongGor/Loon-plugins/main/cmcc-comm_sel.png
+^https:\/\/h\.app\.coc\.10086\.cn\/cmccpure\/comm_unsel\.png 302 https://raw.githubusercontent.com/KevinHongGor/Loon-plugins/main/cmcc-comm_unsel.png
 
 [Script]
-# 启动页
-http-response ^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/init\/startInit$ script-path = https://raw.githubusercontent.com/Yuheng0101/X/main/Scripts/ChinaMobile/NoAds.js, requires-body = true, tag = [中国移动]启动页
-
-# 首页 - 下拉
-http-response ^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/newTopPullSecond\/getNewTopPullList script-path = https://raw.githubusercontent.com/Yuheng0101/X/main/Scripts/ChinaMobile/NoAds.js, requires-body = true, tag = [中国移动]首页下拉
-
-# 首页 - 悬浮广告
-http-response ^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/emotionMarket\/getEmotionMarketNew script-path = https://raw.githubusercontent.com/Yuheng0101/X/main/Scripts/ChinaMobile/NoAds.js, requires-body = true, tag = [中国移动]悬浮广告
-
-http-response ^https?:\/\/h\.app\.coc\.10086\.cn\/biz-orange\/DH\/homeArea\/getTopAreaList script-path = https://raw.githubusercontent.com/Yuheng0101/X/main/Scripts/ChinaMobile/NoAds.js, requires-body = true, tag = [中国移动]首页顶部
-
-# 办理 - 横幅
-http-response ^https?:\/\/h\.app\.coc\.10086\.cn\/biz-orange\/DH\/navigation\/getNavigationNewInfo script-path = https://raw.githubusercontent.com/Yuheng0101/X/main/Scripts/ChinaMobile/NoAds.js, requires-body = true, tag = [中国移动]办理横幅
-
-# 我的 - 弹窗
-http-response ^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/friendShake\/getShakeList script-path = https://raw.githubusercontent.com/Yuheng0101/X/main/Scripts/ChinaMobile/NoAds.js, requires-body = true, tag = [中国移动]我的弹窗
+http-response ^https:\/\/(client|h)\.app\.coc\.10086\.cn\/biz-orange\/(DN\/init\/getNavigation|DN\/bottomNavigationService\/getNavigationInfo|DN\/homePage\/getTopAreaList|DN\/titleBar\/getIcon|DN\/multipleInterfaces\/aggregationData|DN\/myPageNew\/getMyPageNew|DN\/mypage\/getMyPageWaterFall|DH\/MyPage\/getFamilyCube|SHS\/codeTable\/getHomeCodeTableList|SHS\/codeTable\/getPointConfiqUration|DH\/toast\/august\/getToast|DH\/message_query\/index\/getLatestPushMsg|DH\/msg\/ph\/unReadTotal|DN\/searchWord\/getSearchWordInfo)(\?|$) script-path=https://raw.githubusercontent.com/Tag36/Surge/refs/heads/main/cmcc-ad-clean.js, requires-body=true, timeout=60, tag=[中国移动]净化, argument=HideTopFamily={HideTopFamily}&HideTopAge={HideTopAge}&HideTopPhone={HideTopPhone}&HideTopNearby={HideTopNearby}&HideTopAI={HideTopAI}&HideTopEnterprise={HideTopEnterprise}&HideBottomAI={HideBottomAI}&HideBottomVideo={HideBottomVideo}
+http-request ^https:\/\/h\.app\.coc\.10086\.cn\/cmccpure\/(settings|save|reset|clear_sign)(\?|$) script-path=https://raw.githubusercontent.com/Tag36/Surge/refs/heads/main/cmcc-ad-clean.js, requires-body=true, timeout=10, tag=[中国移动]净化设置, argument=HideTopFamily={HideTopFamily}&HideTopAge={HideTopAge}&HideTopPhone={HideTopPhone}&HideTopNearby={HideTopNearby}&HideTopAI={HideTopAI}&HideTopEnterprise={HideTopEnterprise}&HideBottomAI={HideBottomAI}&HideBottomVideo={HideBottomVideo}
 
 [MitM]
 hostname = client.app.coc.10086.cn, h.app.coc.10086.cn
