@@ -18,9 +18,6 @@ HideBottomVideo = switch,false,tag=隐藏底栏「视频/探索/娱乐」
 
 [Rewrite]
 ^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/init\/startInit reject-dict
-^https:\/\/h\.app\.coc\.10086\.cn\/cmccpure\/icon\.png 302 https://raw.githubusercontent.com/KevinHongGor/Loon-plugins/main/cmcc-icon.png
-^https:\/\/h\.app\.coc\.10086\.cn\/cmccpure\/comm_sel\.png 302 https://raw.githubusercontent.com/KevinHongGor/Loon-plugins/main/cmcc-comm_sel.png
-^https:\/\/h\.app\.coc\.10086\.cn\/cmccpure\/comm_unsel\.png 302 https://raw.githubusercontent.com/KevinHongGor/Loon-plugins/main/cmcc-comm_unsel.png
 
 [Script]
 http-response ^https:\/\/(client|h)\.app\.coc\.10086\.cn\/biz-orange\/(DN\/init\/getNavigation|DN\/bottomNavigationService\/getNavigationInfo|DN\/homePage\/getTopAreaList|DN\/titleBar\/getIcon|DN\/multipleInterfaces\/aggregationData|DN\/myPageNew\/getMyPageNew|DN\/mypage\/getMyPageWaterFall|DH\/MyPage\/getFamilyCube|SHS\/codeTable\/getHomeCodeTableList|SHS\/codeTable\/getPointConfiqUration|DH\/toast\/august\/getToast|DH\/message_query\/index\/getLatestPushMsg|DH\/msg\/ph\/unReadTotal|DN\/searchWord\/getSearchWordInfo)(\?|$) script-path=https://raw.githubusercontent.com/Tag36/Surge/refs/heads/main/cmcc-ad-clean.js, requires-body=true, timeout=60, tag=[中国移动]净化, argument=HideTopFamily={HideTopFamily}&HideTopAge={HideTopAge}&HideTopPhone={HideTopPhone}&HideTopNearby={HideTopNearby}&HideTopAI={HideTopAI}&HideTopEnterprise={HideTopEnterprise}&HideBottomAI={HideBottomAI}&HideBottomVideo={HideBottomVideo}
