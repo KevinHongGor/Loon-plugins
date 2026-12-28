@@ -31,6 +31,7 @@
 | 一点点奶茶签到 | 小程序每日签到、补签与积分任务，cron 可在插件里改 | [一键导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2FKevinHongGor%2FLoon-plugins%2Fmain%2FALittleTea.plugin) | https://raw.githubusercontent.com/KevinHongGor/Loon-plugins/main/ALittleTea.plugin |
 | WPS 签到 | 每日签到+福利中心全套任务（修复 user_id 类型报错），cron 可在插件里改 | [一键导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2FKevinHongGor%2FLoon-plugins%2Fmain%2FWPS.plugin) | https://raw.githubusercontent.com/KevinHongGor/Loon-plugins/main/WPS.plugin |
 | 淘宝去广告 | [一键导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2FKevinHongGor%2FLoon-plugins%2Fmain%2FTaobao.plugin) | [Taobao.plugin](https://raw.githubusercontent.com/KevinHongGor/Loon-plugins/main/Taobao.plugin) |
+| 丰巢去广告 | 丰巢 App 与微信小程序净化（首页/我的/订单/营销弹窗） | [一键导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2FKevinHongGor%2FLoon-plugins%2Fmain%2FFcbox.lpx) | https://raw.githubusercontent.com/KevinHongGor/Loon-plugins/main/Fcbox.lpx |
 
 `pdddk-loon.js` 是拼多多打卡的 Loon 适配脚本，由 `pdddk.plugin` 引用，请勿删除。
 `JD_remove_ads.js` 是京东去广告脚本，由 `Jingdong.lpx` 引用，请勿删除。
